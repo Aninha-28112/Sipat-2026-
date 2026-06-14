@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="color-scheme: light only;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light only" />
+  <title>SIPAT 2025 — Segurança que Transforma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C0281C;
+      --red-light: #E8352A;
+      --red-pale: #FDF2F1;
+      --black: #111111;
+      --gray: #333333;
+      --gray-light: #555555;
+      --border: #E5E5E5;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white) !important;
+      color: var(--black);
+      line-height: 1.6;
+      color-scheme: light only;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span { color: var(--black); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover { background: var(--red-light); color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: var(--red-pale);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 440px;
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hero-btn:hover {
+      background: var(--red-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      padding: 24px 28px;
+      border-radius: 6px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-card span {
+      font-size: 0.85rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* SECTION BASE */
+    section {
+      padding: 100px 40px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 64px;
+    }
+
+    /* O QUE É SIPAT */
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .what-text p {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .what-text p strong { color: var(--black); font-weight: 600; }
+
+    .what-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .pill {
+      background: var(--red-pale);
+      border: 1px solid #F5CECA;
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      letter-spacing: 0.03em;
+    }
+
+    .what-quote {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 40px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .what-quote::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 12rem;
+      color: var(--red);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .what-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      line-height: 1.55;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 24px;
+    }
+
+    .what-quote cite {
+      font-style: normal;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+    }
+
+    .what-quote .red-line {
+      width: 36px;
+      height: 3px;
+      background: var(--red);
+      margin-bottom: 12px;
+    }
+
+    /* COMO PARTICIPAR */
+    .participate-bg {
+      background: var(--red-pale);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .step {
+      background: var(--white);
+      padding: 36px 32px;
+      border-radius: 8px;
+      border-bottom: 3px solid var(--red);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .step:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--red);
+      opacity: 0.15;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* PROGRAMAÇÃO */
+    .agenda {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .agenda-day {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .agenda-day:last-child { border-bottom: none; }
+
+    .day-meta {
+      padding: 40px 40px 40px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .day-badge {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .day-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .day-name {
+      font-size: 0.8rem;
+      color: var(--gray-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .day-content {
+      padding: 40px 0 40px 40px;
+    }
+
+    .day-content h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .day-content p {
+      font-size: 0.92rem;
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    .day-content .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--red);
+      background: var(--red-pale);
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-top: 14px;
+    }
+
+    /* ENCERRAMENTO */
+    .closing {
+      background: var(--red-pale);
+      color: var(--black);
+    }
+
+    .closing .section-title { color: var(--black); }
+    .closing .section-label { color: var(--red); }
+    .closing .section-label::before { background: var(--red); }
+    .closing .section-sub { color: var(--gray); }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .closing-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      padding: 36px 32px;
+      border-radius: 8px;
+    }
+
+    .closing-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .closing-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.75;
+    }
+
+    .closing-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    /* CADASTRO */
+    .register {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .register-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .register .section-label { color: rgba(255,255,255,0.6); }
+    .register .section-label::before { background: rgba(255,255,255,0.4); }
+    .register .section-title { color: var(--white); }
+    .register .section-sub { color: rgba(255,255,255,0.75); max-width: 100%; margin-bottom: 0; }
+
+    .form-wrapper {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 44px 40px;
+    }
+
+    .form-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--white);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--red);
+    }
+
+    .form-group textarea { resize: none; height: 90px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 5px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .form-submit:hover { background: var(--red-light); }
+
+    /* FOOTER */
+    footer {
+      padding: 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .footer-logo span { color: var(--black); }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--gray-light);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 48px 44px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .modal-icon { font-size: 3rem; margin-bottom: 16px; }
+
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .modal p {
+      font-size: 0.92rem;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .modal-btn {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 5px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-btn:hover { background: var(--red-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-content,
+      .what-grid,
+      .steps,
+      .closing-grid,
+      .register-inner { grid-template-columns: 1fr; }
+      .hero::before { width: 100%; clip-path: none; opacity: 0.35; }
+      .hero-stats { flex-direction: row; flex-wrap: wrap; }
+      .stat-card { flex: 1; min-width: 140px; }
+      .agenda-day { grid-template-columns: 1fr; }
+      .day-meta { padding: 32px 0 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+      .day-content { padding: 20px 0 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SIPAT <span>2025</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">O que é</a></li>
+    <li><a href="#participar">Como participar</a></li>
+    <li><a href="#programacao">Programação</a></li>
+    <li><a href="#encerramento">Encerramento</a></li>
+    <li><a href="#cadastro" class="nav-cta">Quero organizar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Semana interna de prevenção de acidentes</div>
+      <h1>Segurança que<br/><em>transforma</em><br/>vidas.</h1>
+      <p class="hero-desc">
+        A SIPAT 2025 chega com uma semana dedicada à saúde, à qualidade de vida e à construção de um ambiente de trabalho mais seguro para todos nós.
+      </p>
+      <a href="#programacao" class="hero-btn">Ver a programação →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <strong>1 semana</strong>
+        <span>de palestras, debates e conexão entre colaboradores</span>
+      </div>
+      <div class="stat-card">
+        <strong>4 palestras</strong>
+        <span>sobre saúde no trabalho e qualidade de vida</span>
+      </div>
+      <div class="stat-card">
+        <strong>1 café especial</strong>
+        <span>para encerrar com conversa e segurança no centro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE É SIPAT -->
+<section id="sobre">
+  <div class="container">
+    <div class="what-grid">
+      <div class="what-text">
+        <div class="section-label">O que é a SIPAT</div>
+        <h2 class="section-title">Um compromisso com quem faz a empresa acontecer.</h2>
+        <p>
+          A <strong>SIPAT — Semana Interna de Prevenção de Acidentes do Trabalho</strong> é uma iniciativa obrigatória prevista na CLT (Consolidação das Leis do Trabalho), mas que vai muito além do cumprimento legal.
+        </p>
+        <p>
+          É o momento em que a empresa para, olha para dentro e coloca as pessoas no centro. É onde debatemos riscos, aprendemos a nos cuidar e reforçamos a cultura de que <strong>segurança é responsabilidade de todos</strong> — não apenas de quem usa EPI.
+        </p>
+        <p>
+          Nesta edição, ampliamos o escopo: além de prevenção de acidentes, vamos falar de <strong>saúde mental, ergonomia, alimentação saudável e bem-estar no dia a dia</strong>. Porque um colaborador saudável é um colaborador presente.
+        </p>
+        <div class="what-pills">
+          <span class="pill">Obrigatória por lei</span>
+          <span class="pill">Organizada pela CIPA</span>
+          <span class="pill">Para todos os colaboradores</span>
+          <span class="pill">Gratuita e no horário de trabalho</span>
+        </div>
+      </div>
+      <div class="what-quote">
+        <blockquote>
+          Segurança não é um cartaz na parede. É uma decisão que se renova todo dia, em cada gesto, em cada escolha.
+        </blockquote>
+        <div class="red-line"></div>
+        <cite>Princípio da SIPAT 2025</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO PARTICIPAR -->
+<section class="participate-bg" id="participar">
+  <div class="container">
+    <div class="section-label">Como participar</div>
+    <h2 class="section-title">Simples assim.</h2>
+    <p class="section-sub">
+      A participação é aberta a todos os colaboradores e não requer inscrição prévia para a maioria das atividades. Veja como funciona:
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Fique de olho na programação</h3>
+        <p>Todas as atividades serão realizadas durante o horário de trabalho. Consulte a agenda abaixo e marque na sua agenda os dias e horários das palestras que te interessam.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Compareça e participe</h3>
+        <p>Não precisa de inscrição! Basta aparecer nos locais indicados nos dias dos eventos. Sua presença e participação ativa fazem a diferença para toda a equipe.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Confirme presença no café</h3>
+        <p>O evento de encerramento no sítio ou salão terá vagas limitadas. Fique atento ao comunicado interno para garantir seu lugar nessa conversa especial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMAÇÃO -->
+<section id="programacao">
+  <div class="container">
+    <div class="section-label">Programação da semana</div>
+    <h2 class="section-title">Cinco dias, muitas aprendizagens.</h2>
+    <p class="section-sub">
+      Cada dia da semana traz um tema diferente, com palestrantes convidados e espaço para perguntas e discussão.
+    </p>
+    <div class="agenda">
+
+      <div class="agenda-day">
+        <div class="day-meta">
+          <div class="day-badge">Dia 1</div>
+          <div class="day-num">Seg</div>
+          <div class="day-name">Abertura</div>
+        </div>
+        <div class="day-content">
+          <h3>Abertura Oficial da SIPAT & Prevenção de Acidentes</h3>
+          <p>A semana começa com a cerimônia de abertura e uma palestra sobre os principais riscos no ambiente de trabalho, como identificá-los e o papel de cada colaborador na cultura de segurança.</p>
+          <span class="tag">Palestra · Auditório Principal</span>
+        </div>
+      </div>
+
+      <div class="agenda-day">
+        <div class="day-meta">
+          <div class="day-badge">Dia 2</div>
+          <div class="day-num">Ter</div>
+          <div class="day-name">Saúde</div>
+        </div>
+        <div class="day-content">
+          <h3>Saúde Mental no Trabalho</h3>
+          <p>Um psicólogo especialista em saúde ocupacional vai abordar temas como estresse, síndrome de burnout, ansiedade e como construir rotinas mais equilibradas — dentro e fora do trabalho.</p>
+          <span class="tag">Palestra · Auditório Principal</span>
+        </div>
+      </div>
+
+      <div class="agenda-day">
+        <div class="day-meta">
+          <div class="day-badge">Dia 3</div>
+          <div class="day-num">Qua</div>
+          <div class="day-name">Corpo</div>
+        </div>
+        <div class="day-content">
+          <h3>Ergonomia, Postura e Movimento</h3>
+          <p>Um fisioterapeuta ou especialista em ergonomia vai mostrar como ajustar a estação de trabalho, exercícios para prevenir LER/DORT e a importância de pausas ativas ao longo do dia.</p>
+          <span class="tag">Palestra Prática · Com demonstrações ao vivo</span>
+        </div>
+      </div>
+
+      <div class="agenda-day">
+        <div class="day-meta">
+          <div class="day-badge">Dia 4</div>
+          <div class="day-num">Qui</div>
+          <div class="day-name">Vida</div>
+        </div>
+        <div class="day-content">
+          <h3>Qualidade de Vida e Alimentação Saudável</h3>
+          <p>Nutricionista e especialista em bem-estar falam sobre como hábitos simples impactam a energia, o foco e a disposição no trabalho — e o que cada um pode fazer no dia a dia para se cuidar melhor.</p>
+          <span class="tag">Palestra · Auditório Principal</span>
+        </div>
+      </div>
+
+      <div class="agenda-day">
+        <div class="day-meta">
+          <div class="day-badge">Dia 5</div>
+          <div class="day-num">Sex</div>
+          <div class="day-name">Encerramento</div>
+        </div>
+        <div class="day-content">
+          <h3>☕ Café & Conversa — Encerramento com a equipe</h3>
+          <p>O último dia é para celebrar e aprofundar. Num ambiente descontraído — num sítio ou salão reservado — os colaboradores se reúnem para um café especial enquanto debatem, em grupos, as temáticas da semana e propõem melhorias reais para o ambiente de trabalho.</p>
+          <span class="tag">Evento Especial · Local a confirmar · Vagas limitadas</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ENCERRAMENTO -->
+<section class="closing" id="encerramento">
+  <div class="container">
+    <div class="section-label">O encerramento</div>
+    <h2 class="section-title">Um café que vale a semana toda.</h2>
+    <p class="section-sub">
+      A SIPAT não termina com uma palestra e um slide de "obrigado". Termina com as pessoas olhando umas para as outras e decidindo juntas como tornar o trabalho melhor.
+    </p>
+    <div class="closing-grid">
+      <div class="closing-card">
+        <div class="closing-icon">🌿</div>
+        <h3>Ambiente pensado para a conversa</h3>
+        <p>O evento de encerramento acontecerá num sítio ou salão reservado, fora do cotidiano do escritório. Um espaço diferente, mais relaxado, que convida ao diálogo genuíno entre os colaboradores.</p>
+      </div>
+      <div class="closing-card">
+        <div class="closing-icon">☕</div>
+        <h3>Café e mesa farta</h3>
+        <p>Mesa de café da manhã ou lanche preparada com carinho — frios, pães artesanais, frutas da estação, sucos e muito café. O ambiente informal facilita que as ideias fluam com mais naturalidade.</p>
+      </div>
+      <div class="closing-card">
+        <div class="closing-icon">💬</div>
+        <h3>Grupos de debate temáticos</h3>
+        <p>Os colaboradores serão divididos em pequenos grupos para discutir os temas da semana: o que aprenderam, o que pode mudar na empresa e quais ações concretas eles mesmos podem tomar.</p>
+      </div>
+      <div class="closing-card">
+        <div class="closing-icon">📋</div>
+        <h3>Propostas que vão para frente</h3>
+        <p>As ideias levantadas nos grupos serão registradas e encaminhadas à liderança. Essa não é uma conversa que fica no ar — é o início de mudanças reais no ambiente de trabalho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CADASTRO -->
+<section class="register" id="cadastro">
+  <div class="container">
+    <div class="register-inner">
+      <div>
+        <div class="section-label">Seja um organizador</div>
+        <h2 class="section-title">Quero ajudar a fazer acontecer.</h2>
+        <p class="section-sub">
+          A SIPAT é feita por pessoas que acreditam que o trabalho pode e deve ser mais seguro e humano. Se você quer ajudar a organizar, chamar palestrantes, cuidar da logística ou simplesmente abraçar essa causa — preencha o formulário ao lado. A gente entra em contato.
+        </p>
+      </div>
+      <div class="form-wrapper">
+        <p class="form-title">Cadastro de organizadores</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input type="text" placeholder="Seu nome" />
+          </div>
+          <div class="form-group">
+            <label>Setor / Área</label>
+            <input type="text" placeholder="Ex: RH, TI, Operações" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-mail corporativo</label>
+          <input type="email" placeholder="voce@empresa.com.br" />
+        </div>
+        <div class="form-group">
+          <label>Telefone / Ramal</label>
+          <input type="text" placeholder="(00) 00000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Como quer contribuir?</label>
+          <select>
+            <option value="">Selecione uma opção</option>
+            <option>Coordenação geral do evento</option>
+            <option>Captação e contato com palestrantes</option>
+            <option>Logística e organização do espaço</option>
+            <option>Comunicação interna e divulgação</option>
+            <option>Organização do café de encerramento</option>
+            <option>Outra contribuição</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensagem (opcional)</label>
+          <textarea placeholder="Conte um pouco mais sobre como você pode ajudar..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Enviar cadastro →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SIPAT <span>2025</span></div>
+  <p>Organizado pela CIPA — Comissão Interna de Prevenção de Acidentes</p>
+  <p>© 2025 — Todos os direitos reservados</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Cadastro recebido!</h3>
+    <p>Obrigado por querer fazer parte da organização da SIPAT 2025. Nossa equipe vai entrar em contato com você em breve para alinhar os próximos passos.</p>
+    <button class="modal-btn" onclick="closeModal()">Perfeito, aguardo!</button>
+  </div>
+</div>
+
+<script>
+  function handleSubmit() {
+    document.getElementById('modal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+
+</body>
+</html>
